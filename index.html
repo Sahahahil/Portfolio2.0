@@ -194,7 +194,7 @@
  <section class="section skills" id="skills" aria-labelledby="skills-heading">
   <div class="container">
    <h2 class="section-title" id="skills-heading">Technical Skills</h2>
-   <p class="section-sub">Six domains covering the full ML engineering and web development stack.</p>
+   <p class="section-sub">Seven domains covering the full ML engineering and web development stack.</p>
 
    <div class="skills-grid">
     <article class="skill-card">
@@ -217,7 +217,7 @@
      <h3 class="skill-card-title">Full-Stack Web Development</h3>
      <p class="skill-desc">From REST APIs to reactive frontends — scalable, type-safe, production-ready, with payment and cloud integrations.</p>
      <ul class="tags">
-      <li class="tag">Node.js</li><li class="tag">NestJS</li><li class="tag">React</li><li class="tag">Next.js</li><li class="tag">FastAPI</li><li class="tag">Tailwind CSS</li><li class="tag">RESTful APIs</li><li class="tag">Stripe</li><li class="tag">Prisma</li>
+      <li class="tag">NestJS</li><li class="tag">Next.js</li><li class="tag">FastAPI</li><li class="tag">Tailwind CSS</li><li class="tag">RESTful APIs</li><li class="tag">Stripe</li><li class="tag">Prisma</li>
      </ul>
     </article>
 
@@ -234,6 +234,13 @@
      <p class="skill-desc">Version control, CI workflows, cloud infrastructure, and cross-platform dev environments.</p>
      <ul class="tags">
       <li class="tag">Git</li><li class="tag">Git Workflow</li><li class="tag">Linux/Unix</li><li class="tag">AWS (S3, ECS, Cognito)</li><li class="tag">Terraform</li><li class="tag">GitHub Actions</li><li class="tag">Jest</li><li class="tag">Playwright</li><li class="tag">LaTeX</li>
+     </ul>
+    </article>
+
+    <article class="skill-card">
+     <h3 class="skill-card-title">AI-Assisted Development</h3>
+     <ul class="tags">
+      <li class="tag">Claude Code</li><li class="tag">ChatGPT</li><li class="tag">GitHub Copilot</li><li class="tag">Cursor</li><li class="tag">Ollama</li>
      </ul>
     </article>
 
@@ -365,11 +372,11 @@
       </span>
       </button>
       <button type="button" class="project-tab" id="tab-3" aria-expanded="false" aria-controls="panel-3" data-panel="panel-3">
-      <span class="project-tab-media"><img src="assets/images/project-travel.jpg" alt="Buses waiting under the canopy of a city bus station" width="1400" height="875" loading="lazy"></span>
+      <span class="project-tab-media"><img src="assets/images/project-pdfqa.jpg" alt="A library reading room lined with shelves of books" width="1400" height="875" loading="lazy"></span>
       
        <span class="project-tab-copy">
-       <span class="project-tab-title">Ghumti: AI Travel Assistant</span>
-        <span class="project-tab-type">AI/ML · Chatbot</span>
+       <span class="project-tab-title">Intelligent Document Assistant</span>
+        <span class="project-tab-type">AI/ML · RAG</span>
       </span>
       </button>
       <button type="button" class="project-tab" id="tab-4" aria-expanded="false" aria-controls="panel-4" data-panel="panel-4">
@@ -382,7 +389,7 @@
       </button>
     </div>
 
-    <div class="projects-col" id="projects-col-b" role="group" aria-label="Research projects 6 to 9">
+    <div class="projects-col" id="projects-col-b" role="group" aria-label="Research projects 6 to 8">
       <button type="button" class="project-tab" id="tab-5" aria-expanded="false" aria-controls="panel-5" data-panel="panel-5">
       <span class="project-tab-media"><img src="assets/images/project-caption.jpg" alt="An open archive of captioned photographs" width="1400" height="875" loading="lazy"></span>
       
@@ -400,14 +407,6 @@
       </span>
       </button>
       <button type="button" class="project-tab" id="tab-7" aria-expanded="false" aria-controls="panel-7" data-panel="panel-7">
-      <span class="project-tab-media"><img src="assets/images/project-recipe.jpg" alt="Spice jars and ingredients on a kitchen counter" width="1400" height="875" loading="lazy"></span>
-      
-       <span class="project-tab-copy">
-       <span class="project-tab-title">RecipeBook: Cooking Recipe Portal</span>
-        <span class="project-tab-type">Web · Recipe Portal</span>
-      </span>
-      </button>
-      <button type="button" class="project-tab" id="tab-8" aria-expanded="false" aria-controls="panel-8" data-panel="panel-8">
       <span class="project-tab-media"><img src="assets/images/project-portfolio.jpg" alt="Screenshot of this portfolio home page" width="1400" height="875" loading="lazy"></span>
       
        <span class="project-tab-copy">
@@ -483,25 +482,29 @@
        <a href="https://github.com/Sahahahil/Shruti-AVSR-Nepali" target="_blank" rel="noopener" class="project-link-inline">View on GitHub <span aria-hidden="true">↗</span></a>
       </article>
       <article class="project-panel" id="panel-3" role="region" aria-labelledby="tab-3" hidden>
-       <p class="project-panel-type">AI/ML · Chatbot</p>
-       <h3 class="project-panel-title">Ghumti: AI Travel Assistant</h3>
-       <p class="project-panel-desc">Built an intelligent chatbot powered by Llama 3 to provide real-time local bus routes, schedules, and optimized travel information.</p>
+       <p class="project-panel-type">AI/ML · RAG</p>
+       <h3 class="project-panel-title">Intelligent Document Assistant</h3>
+       <p class="project-panel-desc">A full-stack RAG assistant for PDF/TXT uploads, streamed source-cited Q&amp;A, and confirmation-based interview scheduling.</p>
        <dl class="project-meta-grid">
-        <div class="project-meta-item"><dt>Model Architecture</dt><dd>Llama 3 + RAG</dd></div>
-        <div class="project-meta-item"><dt>Dataset</dt><dd>Local transit APIs</dd></div>
-        <div class="project-meta-item"><dt>Key Metric</dt><dd>Response time &lt;2s</dd></div>
+        <div class="project-meta-item"><dt>Model Architecture</dt><dd>Embedding retrieval + LLM generation (RAG)</dd></div>
+        <div class="project-meta-item"><dt>Dataset</dt><dd>User-uploaded PDF/TXT files</dd></div>
+        <div class="project-meta-item"><dt>Key Metric</dt><dd>384-dimensional Sentence Transformer embeddings</dd></div>
        </dl>
        <div class="project-insight">
         <p class="insight-label">Key Insight</p>
-        <p>Llama 3 enables efficient reasoning over structured transit data for real-time assistance.</p>
+        <p>Semantic retrieval grounds LLM answers in source documents; Redis manages conversation context, while PostgreSQL supports reliable interview scheduling.</p>
        </div>
        <ul class="tags">
-      <li class="tag">Llama 3</li>
-      <li class="tag">NLP</li>
-      <li class="tag">Chatbot</li>
-      <li class="tag">API Integration</li>
+      <li class="tag">RAG</li>
+      <li class="tag">Sentence Transformers</li>
+      <li class="tag">FastAPI</li>
+      <li class="tag">Qdrant</li>
+      <li class="tag">PostgreSQL</li>
+      <li class="tag">Redis</li>
+      <li class="tag">Next.js</li>
+      <li class="tag">LLM Integration</li>
        </ul>
-       <a href="https://github.com/Sahahahil/Ghumti-AI-Travel-Assistant" target="_blank" rel="noopener" class="project-link-inline">View on GitHub <span aria-hidden="true">↗</span></a>
+       <a href="https://github.com/Sahahahil/Intelligent-Document-Assistant" target="_blank" rel="noopener" class="project-link-inline">View on GitHub <span aria-hidden="true">↗</span></a>
       </article>
       <article class="project-panel" id="panel-4" role="region" aria-labelledby="tab-4" hidden>
        <p class="project-panel-type">AI/ML · RAG</p>
@@ -567,26 +570,6 @@
        <a href="https://github.com/Sahahahil/CentraSpend" target="_blank" rel="noopener" class="project-link-inline">View on GitHub <span aria-hidden="true">↗</span></a>
       </article>
       <article class="project-panel" id="panel-7" role="region" aria-labelledby="tab-7" hidden>
-       <p class="project-panel-type">Web · Recipe Portal</p>
-       <h3 class="project-panel-title">RecipeBook: Cooking Recipe Portal</h3>
-       <p class="project-panel-desc">Web application for storing, organizing, and managing cooking recipes with a full client-server architecture.</p>
-       <dl class="project-meta-grid">
-        <div class="project-meta-item"><dt>Tech Stack</dt><dd>React, FastAPI, MySQL</dd></div>
-        <div class="project-meta-item"><dt>Features</dt><dd>Recipe management, search, user authentication</dd></div>
-        <div class="project-meta-item"><dt>Key Metric</dt><dd>~3sec Load Time</dd></div>
-       </dl>
-       <div class="project-insight">
-        <p class="insight-label">Key Insight</p>
-        <p>Decoupled React SPA and FastAPI service layer demonstrate clean separation of concerns, enabling independent scaling of frontend and backend.</p>
-       </div>
-       <ul class="tags">
-      <li class="tag">React</li>
-      <li class="tag">FastAPI</li>
-      <li class="tag">MySQL</li>
-       </ul>
-       <a href="https://github.com/Sahahahil/RecipeBook" target="_blank" rel="noopener" class="project-link-inline">View on GitHub <span aria-hidden="true">↗</span></a>
-      </article>
-      <article class="project-panel" id="panel-8" role="region" aria-labelledby="tab-8" hidden>
        <p class="project-panel-type">Web · Portfolio</p>
        <h3 class="project-panel-title">Personal Portfolio Website — Portfolio 2.0</h3>
        <p class="project-panel-desc">Personal portfolio website showcasing skills, experience, and completed projects; rebuilt as a v2 with an updated design.</p>
