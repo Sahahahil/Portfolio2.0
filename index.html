@@ -5,13 +5,25 @@
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <title>Sahil Duwal — Computer Engineer & AI Researcher</title>
  <meta name="description" content="Sahil Duwal — Computer Engineer with experience in AI, Machine Learning, and Web Development: deep learning architectures, computer vision algorithms, and resilient full-stack applications with payment and cloud integrations. Based in Bhaktapur, Nepal.">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Sahil Duwal — Computer Engineer & AI Researcher">
+ <meta property="og:description" content="Computer Engineer building intelligent systems at the intersection of AI, computer vision, and full-stack engineering.">
+ <meta property="og:image" content="assets/images/og-preview.jpg">
+ <meta property="og:url" content="https://sahilduwal.com/">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:title" content="Sahil Duwal — Computer Engineer & AI Researcher">
+ <meta name="twitter:description" content="Computer Engineer building intelligent systems at the intersection of AI, computer vision, and full-stack engineering.">
+ <meta name="twitter:image" content="assets/images/og-preview.jpg">
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css">
  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+ <!-- ==================== SKIP LINK ==================== -->
+ <a href="#main-content" class="skip-link">Skip to main content</a>
 
  <!-- ==================== LOADER ==================== -->
  <div class="site-loader" id="site-loader" aria-hidden="true">
@@ -81,7 +93,7 @@
   <a href="Resume.pdf" class="btn-primary mobile-cta" download>Download Resume</a>
  </div>
 
- <main>
+ <main id="main-content">
  <!-- ==================== HERO ==================== -->
  <section class="hero" id="home" aria-labelledby="hero-name">
   <div class="hero-field" aria-hidden="true"></div>
@@ -345,43 +357,43 @@
    <h2 class="section-title" id="portfolio-heading">Research &amp; Development</h2>
    <p class="section-sub">Rigorous AI/ML engineering projects with documented architectures, datasets, and evaluation metrics. Select a project to read its breakdown.</p>
 
-   <div class="projects" id="projects">
-    <div class="projects-col" id="projects-col-a" role="group" aria-label="Research projects 1 to 5">
-      <button type="button" class="project-tab" id="tab-0" aria-expanded="false" aria-controls="panel-0" data-panel="panel-0">
+   <div class="projects" id="projects" role="tablist" aria-label="Research projects" aria-orientation="vertical">
+    <div class="projects-col" id="projects-col-a">
+      <button type="button" class="project-tab" role="tab" id="tab-0" aria-selected="false" aria-controls="panel-0" data-panel="panel-0" tabIndex="0">
       <span class="project-tab-media"><img src="assets/images/project-deepfake.jpg" alt="A passenger using a biometric facial recognition kiosk" width="1400" height="875" loading="lazy"></span>
-      
+
        <span class="project-tab-copy">
        <span class="project-tab-title">Deepfake Detection &amp; Localization</span>
         <span class="project-tab-type">AI/ML · Flagship</span>
       </span>
       </button>
-      <button type="button" class="project-tab" id="tab-1" aria-expanded="false" aria-controls="panel-1" data-panel="panel-1">
+      <button type="button" class="project-tab" role="tab" id="tab-1" aria-selected="false" aria-controls="panel-1" data-panel="panel-1" tabIndex="-1">
       <span class="project-tab-media"><img src="assets/images/project-quantum.jpg" alt="Modular quantum processing units in a laboratory" width="1400" height="875" loading="lazy"></span>
-      
+
        <span class="project-tab-copy">
        <span class="project-tab-title">Quantum-Enhanced BERT Model</span>
         <span class="project-tab-type">AI/ML · NLP</span>
       </span>
       </button>
-      <button type="button" class="project-tab" id="tab-2" aria-expanded="false" aria-controls="panel-2" data-panel="panel-2">
+      <button type="button" class="project-tab" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" data-panel="panel-2" tabIndex="-1">
       <span class="project-tab-media"><img src="assets/images/project-avsr.jpg" alt="Audio waveform analysis running on a terminal" width="1400" height="875" loading="lazy"></span>
-      
+
        <span class="project-tab-copy">
        <span class="project-tab-title">Shruti: AVSR in Nepali Language</span>
         <span class="project-tab-type">AI/ML · AVSR</span>
       </span>
       </button>
-      <button type="button" class="project-tab" id="tab-3" aria-expanded="false" aria-controls="panel-3" data-panel="panel-3">
+      <button type="button" class="project-tab" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" data-panel="panel-3" tabIndex="-1">
       <span class="project-tab-media"><img src="assets/images/project-pdfqa.jpg" alt="A library reading room lined with shelves of books" width="1400" height="875" loading="lazy"></span>
-      
+
        <span class="project-tab-copy">
        <span class="project-tab-title">Intelligent Document Assistant</span>
         <span class="project-tab-type">AI/ML · RAG</span>
       </span>
       </button>
-      <button type="button" class="project-tab" id="tab-4" aria-expanded="false" aria-controls="panel-4" data-panel="panel-4">
+      <button type="button" class="project-tab" role="tab" id="tab-4" aria-selected="false" aria-controls="panel-4" data-panel="panel-4" tabIndex="-1">
       <span class="project-tab-media"><img src="assets/images/project-pdfqa.jpg" alt="A library reading room lined with shelves of books" width="1400" height="875" loading="lazy"></span>
-      
+
        <span class="project-tab-copy">
        <span class="project-tab-title">PDF Q&amp;A RAG Bot</span>
         <span class="project-tab-type">AI/ML · RAG</span>
@@ -389,26 +401,26 @@
       </button>
     </div>
 
-    <div class="projects-col" id="projects-col-b" role="group" aria-label="Research projects 6 to 8">
-      <button type="button" class="project-tab" id="tab-5" aria-expanded="false" aria-controls="panel-5" data-panel="panel-5">
+    <div class="projects-col" id="projects-col-b">
+      <button type="button" class="project-tab" role="tab" id="tab-5" aria-selected="false" aria-controls="panel-5" data-panel="panel-5" tabIndex="-1">
       <span class="project-tab-media"><img src="assets/images/project-caption.jpg" alt="An open archive of captioned photographs" width="1400" height="875" loading="lazy"></span>
-      
+
        <span class="project-tab-copy">
        <span class="project-tab-title">Image Captioning Model</span>
         <span class="project-tab-type">AI/ML · Captioning</span>
       </span>
       </button>
-      <button type="button" class="project-tab" id="tab-6" aria-expanded="false" aria-controls="panel-6" data-panel="panel-6">
+      <button type="button" class="project-tab" role="tab" id="tab-6" aria-selected="false" aria-controls="panel-6" data-panel="panel-6" tabIndex="-1">
       <span class="project-tab-media"><img src="assets/images/project-expense.jpg" alt="A printed receipt resting on a cafe tray" width="1400" height="875" loading="lazy"></span>
-      
+
        <span class="project-tab-copy">
        <span class="project-tab-title">CentraSpend – Expense Tracker</span>
         <span class="project-tab-type">Web · Expense Tracker</span>
       </span>
       </button>
-      <button type="button" class="project-tab" id="tab-7" aria-expanded="false" aria-controls="panel-7" data-panel="panel-7">
+      <button type="button" class="project-tab" role="tab" id="tab-7" aria-selected="false" aria-controls="panel-7" data-panel="panel-7" tabIndex="-1">
       <span class="project-tab-media"><img src="assets/images/project-portfolio.jpg" alt="Screenshot of this portfolio home page" width="1400" height="875" loading="lazy"></span>
-      
+
        <span class="project-tab-copy">
        <span class="project-tab-title">Personal Portfolio Website — Portfolio 2.0</span>
         <span class="project-tab-type">Web · Portfolio</span>
@@ -417,7 +429,7 @@
     </div>
 
     <div class="projects-detail" id="projects-detail">
-      <article class="project-panel" id="panel-0" role="region" aria-labelledby="tab-0" hidden>
+      <article class="project-panel" id="panel-0" role="tabpanel" aria-labelledby="tab-0" hidden tabIndex="0">
        <p class="project-panel-type">AI/ML · Flagship</p>
        <h3 class="project-panel-title">Deepfake Detection &amp; Localization</h3>
        <p class="project-panel-desc">Developed a hybrid ViGNN–U-Net model for detecting and localizing deepfake content with high accuracy and robustness across various manipulation types.</p>
@@ -439,7 +451,7 @@
        </ul>
        <a href="https://github.com/hasana0123/DeepfakeImageDetectionAndLocalization.git" target="_blank" rel="noopener" class="project-link-inline">View on GitHub <span aria-hidden="true">↗</span></a>
       </article>
-      <article class="project-panel" id="panel-1" role="region" aria-labelledby="tab-1" hidden>
+      <article class="project-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" hidden tabIndex="0">
        <p class="project-panel-type">AI/ML · NLP</p>
        <h3 class="project-panel-title">Quantum-Enhanced BERT Model</h3>
        <p class="project-panel-desc">Hybrid classical-quantum ML pipeline combining multilingual BERT embeddings with variational quantum circuits (VQCs) for low-resource Nepali offensive-speech detection.</p>
@@ -460,7 +472,7 @@
        </ul>
        <a href="https://github.com/Sahahahil/Quantum-Enhanced-BERT" target="_blank" rel="noopener" class="project-link-inline">View on GitHub <span aria-hidden="true">↗</span></a>
       </article>
-      <article class="project-panel" id="panel-2" role="region" aria-labelledby="tab-2" hidden>
+      <article class="project-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden tabIndex="0">
        <p class="project-panel-type">AI/ML · AVSR</p>
        <h3 class="project-panel-title">Shruti: AVSR in Nepali Language</h3>
        <p class="project-panel-desc">Audio-visual speech recognition (AVSR) system built for the Nepali language, combining acoustic and visual cues for improved recognition accuracy.</p>
@@ -481,7 +493,7 @@
        </ul>
        <a href="https://github.com/Sahahahil/Shruti-AVSR-Nepali" target="_blank" rel="noopener" class="project-link-inline">View on GitHub <span aria-hidden="true">↗</span></a>
       </article>
-      <article class="project-panel" id="panel-3" role="region" aria-labelledby="tab-3" hidden>
+      <article class="project-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden tabIndex="0">
        <p class="project-panel-type">AI/ML · RAG</p>
        <h3 class="project-panel-title">Intelligent Document Assistant</h3>
        <p class="project-panel-desc">A full-stack RAG assistant for PDF/TXT uploads, streamed source-cited Q&amp;A, and confirmation-based interview scheduling.</p>
@@ -506,7 +518,7 @@
        </ul>
        <a href="https://github.com/Sahahahil/Intelligent-Document-Assistant" target="_blank" rel="noopener" class="project-link-inline">View on GitHub <span aria-hidden="true">↗</span></a>
       </article>
-      <article class="project-panel" id="panel-4" role="region" aria-labelledby="tab-4" hidden>
+      <article class="project-panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" hidden tabIndex="0">
        <p class="project-panel-type">AI/ML · RAG</p>
        <h3 class="project-panel-title">PDF Q&amp;A RAG Bot</h3>
        <p class="project-panel-desc">Local retrieval-augmented generation (RAG) application enabling semantic Q&amp;A across multiple PDFs, running entirely offline.</p>
@@ -527,7 +539,7 @@
        </ul>
        <a href="https://github.com/Sahahahil/PDF-Q-A-" target="_blank" rel="noopener" class="project-link-inline">View on GitHub <span aria-hidden="true">↗</span></a>
       </article>
-      <article class="project-panel" id="panel-5" role="region" aria-labelledby="tab-5" hidden>
+      <article class="project-panel" id="panel-5" role="tabpanel" aria-labelledby="tab-5" hidden tabIndex="0">
        <p class="project-panel-type">AI/ML · Captioning</p>
        <h3 class="project-panel-title">Image Captioning Model</h3>
        <p class="project-panel-desc">Image captioning model combining a pretrained ResNet50 encoder with an LSTM decoder to generate descriptive captions for input images.</p>
@@ -548,7 +560,7 @@
        </ul>
        <a href="https://github.com/Sahahahil/Captioning-Image" target="_blank" rel="noopener" class="project-link-inline">View on GitHub <span aria-hidden="true">↗</span></a>
       </article>
-      <article class="project-panel" id="panel-6" role="region" aria-labelledby="tab-6" hidden>
+      <article class="project-panel" id="panel-6" role="tabpanel" aria-labelledby="tab-6" hidden tabIndex="0">
        <p class="project-panel-type">Web · Expense Tracker</p>
        <h3 class="project-panel-title">CentraSpend – Expense Tracker</h3>
        <p class="project-panel-desc">Full-stack personal expense tracking application with account management and transaction history.</p>
@@ -569,7 +581,7 @@
        </ul>
        <a href="https://github.com/Sahahahil/CentraSpend" target="_blank" rel="noopener" class="project-link-inline">View on GitHub <span aria-hidden="true">↗</span></a>
       </article>
-      <article class="project-panel" id="panel-7" role="region" aria-labelledby="tab-7" hidden>
+      <article class="project-panel" id="panel-7" role="tabpanel" aria-labelledby="tab-7" hidden tabIndex="0">
        <p class="project-panel-type">Web · Portfolio</p>
        <h3 class="project-panel-title">Personal Portfolio Website — Portfolio 2.0</h3>
        <p class="project-panel-desc">Personal portfolio website showcasing skills, experience, and completed projects; rebuilt as a v2 with an updated design.</p>
@@ -600,23 +612,23 @@
    <h2 class="section-title" id="briefs-heading">Technical Deep Dives</h2>
    <p class="section-sub">In-depth explorations of engineering challenges and solutions.</p>
 
-   <div class="briefs" id="briefs">
-    <div class="briefs-list" role="group" aria-label="Deep dive topics">
-     <button type="button" class="project-tab brief-tab" id="brief-tab-0" aria-expanded="false" aria-controls="brief-panel-0" data-panel="brief-panel-0">
+   <div class="briefs" id="briefs" role="tablist" aria-label="Deep dive topics" aria-orientation="vertical">
+    <div class="briefs-list">
+     <button type="button" class="project-tab brief-tab" role="tab" id="brief-tab-0" aria-selected="false" aria-controls="brief-panel-0" data-panel="brief-panel-0" tabIndex="0">
       <span class="project-tab-media"><img src="assets/images/brief-speech.jpg" alt="Audio engineers working in a recording studio" width="1400" height="875" loading="lazy"></span>
       <span class="brief-tab-copy">
        <span class="project-tab-title">Optimizing Wav2Vec2 for Low-Resource Languages</span>
        <span class="project-tab-type">2025 · Intermediate</span>
       </span>
      </button>
-     <button type="button" class="project-tab brief-tab" id="brief-tab-1" aria-expanded="false" aria-controls="brief-panel-1" data-panel="brief-panel-1">
+     <button type="button" class="project-tab brief-tab" role="tab" id="brief-tab-1" aria-selected="false" aria-controls="brief-panel-1" data-panel="brief-panel-1" tabIndex="-1">
       <span class="project-tab-media"><img src="assets/images/brief-vision.jpg" alt="Comparative MRI scans of a human brain" width="1400" height="875" loading="lazy"></span>
       <span class="brief-tab-copy">
        <span class="project-tab-title">Handling Class Imbalance in Medical Image Segmentation</span>
        <span class="project-tab-type">2025 · Intermediate</span>
       </span>
      </button>
-     <button type="button" class="project-tab brief-tab" id="brief-tab-2" aria-expanded="false" aria-controls="brief-panel-2" data-panel="brief-panel-2">
+     <button type="button" class="project-tab brief-tab" role="tab" id="brief-tab-2" aria-selected="false" aria-controls="brief-panel-2" data-panel="brief-panel-2" tabIndex="-1">
       <span class="project-tab-media"><img src="assets/images/brief-rag.jpg" alt="Server units and network cabling inside a rack" width="1400" height="875" loading="lazy"></span>
       <span class="brief-tab-copy">
        <span class="project-tab-title">Building Production-Grade RAG Systems</span>
@@ -626,7 +638,7 @@
     </div>
 
     <div class="briefs-detail" id="briefs-detail">
-     <article class="brief-card" id="brief-panel-0" role="region" aria-labelledby="brief-tab-0" hidden>
+     <article class="brief-card" id="brief-panel-0" role="tabpanel" aria-labelledby="brief-tab-0" hidden tabIndex="0">
       <div class="brief-header">
        <h3 class="brief-title">Optimizing Wav2Vec2 for Low-Resource Languages</h3>
        <p class="brief-meta"><span class="brief-date">2025</span><span class="brief-difficulty">Intermediate</span></p>
@@ -643,7 +655,7 @@
       </ul>
      </article>
 
-     <article class="brief-card" id="brief-panel-1" role="region" aria-labelledby="brief-tab-1" hidden>
+     <article class="brief-card" id="brief-panel-1" role="tabpanel" aria-labelledby="brief-tab-1" hidden tabIndex="0">
       <div class="brief-header">
        <h3 class="brief-title">Handling Class Imbalance in Medical Image Segmentation</h3>
        <p class="brief-meta"><span class="brief-date">2025</span><span class="brief-difficulty">Intermediate</span></p>
@@ -660,7 +672,7 @@
       </ul>
      </article>
 
-     <article class="brief-card" id="brief-panel-2" role="region" aria-labelledby="brief-tab-2" hidden>
+     <article class="brief-card" id="brief-panel-2" role="tabpanel" aria-labelledby="brief-tab-2" hidden tabIndex="0">
       <div class="brief-header">
        <h3 class="brief-title">Building Production-Grade RAG Systems</h3>
        <p class="brief-meta"><span class="brief-date">2025</span><span class="brief-difficulty">Advanced</span></p>
@@ -812,15 +824,18 @@
     <form id="contact-form" class="contact-form" novalidate>
      <div class="form-group">
       <label for="from_name">Name</label>
-      <input type="text" id="from_name" name="from_name" placeholder="Your full name" autocomplete="name" required>
+      <input type="text" id="from_name" name="from_name" placeholder="Your full name" autocomplete="name" required aria-describedby="from_name-error" aria-invalid="false">
+      <span id="from_name-error" class="form-error" role="alert" aria-live="polite"></span>
      </div>
      <div class="form-group">
       <label for="reply_to">Email</label>
-      <input type="email" id="reply_to" name="reply_to" placeholder="your@email.com" autocomplete="email" required>
+      <input type="email" id="reply_to" name="reply_to" placeholder="your@email.com" autocomplete="email" required aria-describedby="reply_to-error" aria-invalid="false">
+      <span id="reply_to-error" class="form-error" role="alert" aria-live="polite"></span>
      </div>
      <div class="form-group">
       <label for="message">Message</label>
-      <textarea id="message" name="message" placeholder="Tell me about your project or opportunity..." rows="5" required></textarea>
+      <textarea id="message" name="message" placeholder="Tell me about your project or opportunity..." rows="5" required aria-describedby="message-error" aria-invalid="false"></textarea>
+      <span id="message-error" class="form-error" role="alert" aria-live="polite"></span>
      </div>
      <button type="submit" class="btn-primary btn-full">
       <span class="btn-text">Send Message</span>

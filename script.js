@@ -125,9 +125,36 @@
   const mobileMenu = $('#mobile-menu');
   const mobileClose = $('#mobile-close');
   const mobileOverlay = $('#mobile-overlay');
+  let lastFocusedBeforeMenu = null;
+
+  function trapFocus(element) {
+    const focusableElements = element.querySelectorAll(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+
+    function handleTab(e) {
+      if (e.key !== 'Tab') return;
+      if (e.shiftKey) {
+        if (document.activeElement === firstElement) {
+          e.preventDefault();
+          lastElement.focus();
+        }
+      } else {
+        if (document.activeElement === lastElement) {
+          e.preventDefault();
+          firstElement.focus();
+        }
+      }
+    }
+    element.addEventListener('keydown', handleTab);
+    return () => element.removeEventListener('keydown', handleTab);
+  }
 
   function openMobileMenu() {
     if (!mobileMenu) return;
+    lastFocusedBeforeMenu = document.activeElement;
     mobileMenu.hidden = false;
     void mobileMenu.offsetHeight; // reflow so the transition runs
     mobileMenu.classList.add('active');
@@ -136,6 +163,12 @@
     hamMenu?.setAttribute('aria-expanded', 'true');
     document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
+    // Trap focus inside mobile menu
+    const cleanup = trapFocus(mobileMenu);
+    mobileMenu._focusTrapCleanup = cleanup;
+    // Focus first focusable element in menu
+    const firstFocusable = mobileMenu.querySelector('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    firstFocusable?.focus({ preventScroll: true });
   }
 
   function closeMobileMenu() {
@@ -146,7 +179,19 @@
     hamMenu?.setAttribute('aria-expanded', 'false');
     document.documentElement.style.overflow = '';
     document.body.style.overflow = '';
-    setTimeout(() => { if (!mobileMenu.classList.contains('active')) mobileMenu.hidden = true; }, 380);
+    // Clean up focus trap
+    if (mobileMenu._focusTrapCleanup) {
+      mobileMenu._focusTrapCleanup();
+      mobileMenu._focusTrapCleanup = null;
+    }
+    // Restore focus to hamburger button
+    setTimeout(() => {
+      if (!mobileMenu.classList.contains('active')) {
+        mobileMenu.hidden = true;
+        lastFocusedBeforeMenu?.focus({ preventScroll: true });
+        lastFocusedBeforeMenu = null;
+      }
+    }, 380);
   }
 
   hamMenu?.addEventListener('click', () => {
@@ -209,30 +254,50 @@
   });
 
   /* ---------- Scroll reveal ---------- */
-  const revealTargets = $$(
-    '.section-title, .section-sub, .about-lead, .about-text p, .detail-card, .skill-card, ' +
-    '.timeline-item, .project-tab, .brief-tab, .edu-row, .achievement-card, ' +
-    '.contact-item, .contact-form, .stat-item, .certs-table tbody tr'
-  );
+  // Group elements for coordinated fade overlaps (fade overlaps as a group)
+  const revealGroups = [
+    { selector: '.section-title, .section-sub', container: 'section' },
+    { selector: '.about-lead, .about-text p, .detail-card', container: '.about-grid' },
+    { selector: '.skill-card', container: '.skills-grid' },
+    { selector: '.timeline-item', container: '.timeline' },
+    { selector: '.project-tab', container: '.projects-col' },
+    { selector: '.brief-tab', container: '.briefs-list' },
+    { selector: '.edu-row', container: '.education-list' },
+    { selector: '.achievement-card', container: '.achievements-grid' },
+    { selector: '.contact-item', container: '.contact-info' },
+    { selector: '.contact-form', container: '.contact-grid' },
+    { selector: '.stat-item', container: '.hero-stats' },
+    { selector: '.certs-table tbody tr', container: '.certs-table' }
+  ];
 
   if (prefersReducedMotion) {
-    revealTargets.forEach((el) => el.classList.add('is-visible'));
+    revealGroups.forEach(({ selector }) => {
+      $$(selector).forEach((el) => el.classList.add('is-visible'));
+    });
   } else {
+    // Add reveal-group class to containers for CSS-based stagger
+    revealGroups.forEach(({ container }) => {
+      const el = $(container);
+      if (el) el.classList.add('reveal-group');
+    });
+
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         const el = entry.target;
         const siblings = el.parentElement ? Array.from(el.parentElement.children) : [];
         const index = Math.max(0, siblings.indexOf(el));
-        el.style.transitionDelay = `${Math.min(index * 60, 240)}ms`;
+        el.style.transitionDelay = `${Math.min(index * 60, 300)}ms`;
         el.classList.add('is-visible');
         revealObserver.unobserve(el);
       });
     }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
 
-    revealTargets.forEach((el) => {
-      el.classList.add('reveal');
-      revealObserver.observe(el);
+    revealGroups.forEach(({ selector }) => {
+      $$(selector).forEach((el) => {
+        el.classList.add('reveal');
+        revealObserver.observe(el);
+      });
     });
   }
 
@@ -422,13 +487,16 @@
       const down = travelDirection(from, tab) === 'down';
       const shift = 56;
 
-      tabs.forEach((t) => t.setAttribute('aria-expanded', String(t === tab)));
+      updateTabSelection(tab);
       openTab = tab;
 
       panel.hidden = false;
       clearNeck();
       startNeck(900);
       countUpMetric(panel);
+
+      // Move focus to the opened panel for accessibility
+      panel.focus({ preventScroll: true });
 
       if (typeof gsap === 'undefined') {
         old.hidden = true;
@@ -467,12 +535,25 @@
         .to(detail, { height: newH, duration: 0.45, ease: 'power2.inOut' }, 0);
     }
 
+    function updateTabSelection(selectedTab) {
+      tabs.forEach((t) => {
+        const isSelected = t === selectedTab;
+        t.setAttribute('aria-selected', String(isSelected));
+        t.setAttribute('aria-expanded', String(isSelected));
+        t.tabIndex = isSelected ? 0 : -1;
+      });
+    }
+
     function setOpen(tab) {
       const panel = tab ? document.getElementById(tab.dataset.panel) : null;
-      const wasOpen = !!tab && tab.getAttribute('aria-expanded') === 'true';
+      const wasOpen = !!tab && tab.getAttribute('aria-selected') === 'true';
 
       if (!panel || wasOpen) {
-        tabs.forEach((t) => t.setAttribute('aria-expanded', 'false'));
+        tabs.forEach((t) => {
+          t.setAttribute('aria-selected', 'false');
+          t.setAttribute('aria-expanded', 'false');
+          t.tabIndex = -1;
+        });
         tabs.forEach((t) => {
           const p = document.getElementById(t.dataset.panel);
           if (p) p.hidden = true;
@@ -489,32 +570,77 @@
         return;
       }
 
-      tabs.forEach((t) => t.setAttribute('aria-expanded', 'false'));
+      tabs.forEach((t) => {
+        t.setAttribute('aria-selected', 'false');
+        t.setAttribute('aria-expanded', 'false');
+        t.tabIndex = -1;
+      });
       tabs.forEach((t) => {
         const p = document.getElementById(t.dataset.panel);
         if (p) p.hidden = true;
       });
 
       panel.hidden = false;
+      tab.setAttribute('aria-selected', 'true');
       tab.setAttribute('aria-expanded', 'true');
+      tab.tabIndex = 0;
       root?.classList.add('is-open');
       openTab = tab;
       startNeck(900);
       countUpMetric(panel);
+
+      // Move focus to the opened panel for accessibility
+      panel.focus({ preventScroll: true });
 
       if (window.matchMedia('(max-width: 1199px)').matches) {
         panel.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
       }
     }
 
+    // Full keyboard navigation for vertical tab pattern: Arrow Up/Down, Home, End
     tabs.forEach((tab, index) => {
       tab.addEventListener('click', () => setOpen(tab));
       tab.addEventListener('keydown', (e) => {
-        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-        e.preventDefault();
-        const next = (index + (e.key === 'ArrowDown' ? 1 : -1) + tabs.length) % tabs.length;
-        tabs[next].focus();
+        let nextIndex = null;
+        switch (e.key) {
+          case 'ArrowDown':
+            e.preventDefault();
+            nextIndex = (index + 1) % tabs.length;
+            break;
+          case 'ArrowUp':
+            e.preventDefault();
+            nextIndex = (index - 1 + tabs.length) % tabs.length;
+            break;
+          case 'Home':
+            e.preventDefault();
+            nextIndex = 0;
+            break;
+          case 'End':
+            e.preventDefault();
+            nextIndex = tabs.length - 1;
+            break;
+          case 'ArrowRight':
+          case 'ArrowLeft':
+            // For vertical tabs, Arrow Right/Left should move to panel or do nothing
+            // Allow default browser behavior (may move focus out of tablist)
+            return;
+        }
+        if (nextIndex !== null) {
+          tabs[nextIndex].focus();
+        }
       });
+    });
+
+    // Allow Escape to close the panel and return focus to the tab
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && openTab) {
+        const panel = document.getElementById(openTab.dataset.panel);
+        if (panel && !panel.hidden) {
+          e.preventDefault();
+          setOpen(openTab); // This will close since wasOpen is true
+          openTab.focus({ preventScroll: true });
+        }
+      }
     });
 
     window.addEventListener('resize', () => {
@@ -567,16 +693,28 @@
     formStatus.className = `form-status ${type} show`;
   }
 
-  function markInvalid(input) {
-    const group = input?.closest('.form-group');
-    if (!group) return;
-    group.classList.add('is-invalid');
+  function setFieldError(inputId, message) {
+    const input = $(`#${inputId}`);
+    const errorEl = $(`#${inputId}-error`);
+    if (!input || !errorEl) return;
     input.setAttribute('aria-invalid', 'true');
-    input.focus();
-    setTimeout(() => {
-      group.classList.remove('is-invalid');
-      input.removeAttribute('aria-invalid');
-    }, 900);
+    input.closest('.form-group')?.classList.add('is-invalid');
+    errorEl.textContent = message;
+    // Announce to screen readers
+    errorEl.setAttribute('aria-live', 'polite');
+  }
+
+  function clearFieldError(inputId) {
+    const input = $(`#${inputId}`);
+    const errorEl = $(`#${inputId}-error`);
+    if (!input || !errorEl) return;
+    input.removeAttribute('aria-invalid');
+    input.closest('.form-group')?.classList.remove('is-invalid');
+    errorEl.textContent = '';
+  }
+
+  function clearAllFieldErrors() {
+    ['from_name', 'reply_to', 'message'].forEach(clearFieldError);
   }
 
   if (contactForm) {
@@ -584,22 +722,40 @@
       emailjs.init({ publicKey: 'W7TeFH4Ha4f7e5QZw' });
     }
 
+    // Clear field errors on input
+    contactForm.querySelectorAll('input, textarea').forEach((input) => {
+      input.addEventListener('input', () => clearFieldError(input.id));
+    });
+
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      clearAllFieldErrors();
       const name = $('#from_name').value.trim();
       const email = $('#reply_to').value.trim();
       const message = $('#message').value.trim();
 
-      if (!name || !email || !message) {
-        showStatus('error', 'Please fill in all fields.');
-        if (!name) markInvalid($('#from_name'));
-        else if (!email) markInvalid($('#reply_to'));
-        else markInvalid($('#message'));
-        return;
+      let hasError = false;
+      if (!name) {
+        setFieldError('from_name', 'Name is required.');
+        hasError = true;
       }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showStatus('error', 'Please enter a valid email address.');
-        markInvalid($('#reply_to'));
+      if (!email) {
+        setFieldError('reply_to', 'Email is required.');
+        hasError = true;
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setFieldError('reply_to', 'Please enter a valid email address.');
+        hasError = true;
+      }
+      if (!message) {
+        setFieldError('message', 'Message is required.');
+        hasError = true;
+      }
+
+      if (hasError) {
+        showStatus('error', 'Please fix the errors above.');
+        // Focus first invalid field
+        const firstInvalid = contactForm.querySelector('[aria-invalid="true"]');
+        firstInvalid?.focus({ preventScroll: true });
         return;
       }
 
@@ -619,6 +775,7 @@
           message
         });
         contactForm.reset();
+        clearAllFieldErrors();
         showStatus('success', "Message sent! I'll get back to you soon.");
       } catch (err) {
         showStatus('error', 'Something went wrong. Email me at sahilduwal@gmail.com');
