@@ -16,7 +16,8 @@
  <meta name="twitter:image" content="assets/images/og-preview.jpg">
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Comic+Sans+MS:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+ <link href="https://api.fontshare.com/v2/css?f[]=gambarino@400&f[]=general-sans@400,500&display=swap" rel="stylesheet">
  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css">
  <link rel="stylesheet" href="style.css">
 </head>
@@ -29,13 +30,19 @@
  <div class="site-loader" id="site-loader" aria-hidden="true">
   <div class="loader-inner">
    <span class="loader-mark">SD</span>
-   <span class="loader-bar"><span class="loader-bar-fill"></span></span>
+   <svg class="loader-bar" viewBox="0 0 160 8" aria-hidden="true">
+    <rect class="loader-bar-track" x="0" y="0" width="160" height="8" rx="4" fill="var(--surface-3)"/>
+    <rect class="loader-bar-fill" x="0" y="0" width="160" height="8" rx="4" fill="var(--accent)" stroke="none"/>
+   </svg>
   </div>
  </div>
 
  <!-- ==================== PROGRESS RAIL ==================== -->
  <aside class="progress-rail" aria-hidden="true">
-  <span class="progress-rail-line"><span class="progress-rail-fill" id="progress-fill"></span></span>
+  <svg class="progress-rail-svg" viewBox="0 0 1000 4" aria-hidden="true" preserveAspectRatio="none">
+   <rect class="progress-rail-track" x="0" y="0" width="1000" height="4" fill="transparent"/>
+   <rect class="progress-rail-fill" id="progress-fill" x="0" y="0" width="0" height="4" fill="var(--accent)"/>
+  </svg>
  </aside>
 
  <!-- ==================== CURSOR ==================== -->
@@ -46,7 +53,10 @@
  <header class="navbar" id="navbar">
   <div class="navbar-inner">
    <a href="#home" class="logo" aria-label="Sahil Duwal — home">
-    <span class="logo-initials">SD</span>
+    <svg class="logo-initials" viewBox="0 0 34 34" aria-hidden="true">
+     <rect class="logo-initials-box" x="0.5" y="0.5" width="33" height="33" rx="4" fill="var(--accent)" stroke="var(--accent)" stroke-width="2"/>
+     <text class="logo-initials-text" x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="14" font-weight="600" fill="var(--accent-ink)">SD</text>
+    </svg>
     <span class="logo-name">Sahil Duwal</span>
    </a>
 
@@ -140,8 +150,18 @@
      <div class="photo-wrap">
       <img src="home.png" alt="Sahil Duwal, Computer Engineer and AI Researcher" width="420" height="520" fetchpriority="high">
      </div>
-     <p class="photo-badge badge-ai"><span class="badge-dot" aria-hidden="true"></span>AI / ML</p>
-     <p class="photo-badge badge-cv"><span class="badge-dot" aria-hidden="true"></span>Computer Vision</p>
+     <svg class="photo-badge badge-ai" viewBox="0 0 140 36" aria-hidden="true">
+      <rect class="badge-bg" x="0" y="0" width="140" height="36" rx="4" fill="var(--surface-3)"/>
+      <rect class="badge-border" x="1" y="1" width="138" height="34" rx="4" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <circle class="badge-dot" cx="12" cy="18" r="4" fill="var(--accent)"/>
+      <text x="28" y="22" font-size="11" font-weight="500" fill="var(--ink)">AI / ML</text>
+     </svg>
+     <svg class="photo-badge badge-cv" viewBox="0 0 260 36" aria-hidden="true">
+      <rect class="badge-bg" x="0" y="0" width="260" height="36" rx="4" fill="var(--surface-3)"/>
+      <rect class="badge-border" x="1" y="1" width="258" height="34" rx="4" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <circle class="badge-dot" cx="12" cy="18" r="4" fill="var(--accent)"/>
+      <text x="28" y="22" font-size="11" font-weight="500" fill="var(--ink)">Full Stack Development</text>
+     </svg>
     </div>
    </div>
   </div>
@@ -152,8 +172,8 @@
     <dd class="stat-number">8+</dd>
    </div>
    <div class="stat-item">
-    <dt class="stat-label">Certifications</dt>
-    <dd class="stat-number">10+</dd>
+    <dt class="stat-label">Experience</dt>
+    <dd class="stat-number">2+ yrs</dd>
    </div>
    <div class="stat-item">
     <dt class="stat-label">Years Learning</dt>
@@ -170,7 +190,11 @@
  <!-- ==================== ABOUT ==================== -->
  <section class="section about" id="about" aria-labelledby="about-heading">
   <div class="container">
-   <h2 class="section-title" id="about-heading">About</h2>
+   <h2 class="section-title" id="about-heading">About
+    <svg class="section-title-accent" viewBox="0 0 48 4" aria-hidden="true">
+     <path d="M0,2 L48,2" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </svg>
+   </h2>
 
    <div class="about-grid">
     <div class="about-text">
@@ -205,7 +229,11 @@
  <!-- ==================== SKILLS ==================== -->
  <section class="section skills" id="skills" aria-labelledby="skills-heading">
   <div class="container">
-   <h2 class="section-title" id="skills-heading">Technical Skills</h2>
+   <h2 class="section-title" id="skills-heading">Technical Skills
+    <svg class="section-title-accent" viewBox="0 0 48 4" aria-hidden="true">
+     <path d="M0,2 L48,2" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </svg>
+   </h2>
    <p class="section-sub">Seven domains covering the full ML engineering and web development stack.</p>
 
    <div class="skills-grid">
@@ -270,10 +298,18 @@
  <!-- ==================== EXPERIENCE ==================== -->
  <section class="section experience" id="experience" aria-labelledby="experience-heading">
   <div class="container">
-   <h2 class="section-title" id="experience-heading">Professional Journey</h2>
+   <h2 class="section-title" id="experience-heading">Professional Journey
+    <svg class="section-title-accent" viewBox="0 0 48 4" aria-hidden="true">
+     <path d="M0,2 L48,2" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </svg>
+   </h2>
 
    <ol class="timeline">
     <li class="timeline-item">
+     <svg class="timeline-node" viewBox="0 0 16 16" aria-hidden="true">
+      <circle class="timeline-node-ring" cx="8" cy="8" r="6" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <circle class="timeline-node-dot" cx="8" cy="8" r="0" fill="var(--accent)"/>
+     </svg>
      <p class="timeline-meta"><span class="timeline-period">Aug 2026 – Nov 2026</span><span class="timeline-badge">Full Stack Developer</span></p>
      <h3 class="timeline-title">Full Stack Developer</h3>
      <p class="timeline-org">CVArcher</p>
@@ -303,6 +339,10 @@
     </li>
 
     <li class="timeline-item">
+     <svg class="timeline-node" viewBox="0 0 16 16" aria-hidden="true">
+      <circle class="timeline-node-ring" cx="8" cy="8" r="6" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <circle class="timeline-node-dot" cx="8" cy="8" r="0" fill="var(--accent)"/>
+     </svg>
      <p class="timeline-meta"><span class="timeline-period">Jan 2026 – Jul 2026</span><span class="timeline-badge">Undergraduate Research Assistant</span></p>
      <h3 class="timeline-title">Undergraduate Research Assistant</h3>
      <p class="timeline-org">Khwopa College of Engineering</p>
@@ -315,6 +355,10 @@
 
 
     <li class="timeline-item">
+     <svg class="timeline-node" viewBox="0 0 16 16" aria-hidden="true">
+      <circle class="timeline-node-ring" cx="8" cy="8" r="6" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <circle class="timeline-node-dot" cx="8" cy="8" r="0" fill="var(--accent)"/>
+     </svg>
      <p class="timeline-meta"><span class="timeline-period">Oct 2025 – Dec 2025</span><span class="timeline-badge">Data Annotation Intern</span></p>
      <h3 class="timeline-title">Data Annotation Intern</h3>
      <p class="timeline-org">Next Wave AI</p>
@@ -328,6 +372,10 @@
     </li>
 
     <li class="timeline-item">
+     <svg class="timeline-node" viewBox="0 0 16 16" aria-hidden="true">
+      <circle class="timeline-node-ring" cx="8" cy="8" r="6" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <circle class="timeline-node-dot" cx="8" cy="8" r="0" fill="var(--accent)"/>
+     </svg>
      <p class="timeline-meta"><span class="timeline-period">2025 – 2026</span><span class="timeline-badge">DataCamp Fellow</span></p>
      <h3 class="timeline-title">DataCamp Fellow</h3>
      <p class="timeline-org">Code for Nepal</p>
@@ -338,6 +386,10 @@
     </li>
 
     <li class="timeline-item">
+     <svg class="timeline-node" viewBox="0 0 16 16" aria-hidden="true">
+      <circle class="timeline-node-ring" cx="8" cy="8" r="6" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <circle class="timeline-node-dot" cx="8" cy="8" r="0" fill="var(--accent)"/>
+     </svg>
      <p class="timeline-meta"><span class="timeline-period">2024 – 2025</span><span class="timeline-badge">Tech Support Member</span></p>
      <h3 class="timeline-title">Tech Support Member – Hult Prize On-Campus Program</h3>
      <p class="timeline-org">Khwopa College of Engineering</p>
@@ -354,7 +406,11 @@
  <!-- ==================== RESEARCH & DEVELOPMENT ==================== -->
  <section class="section portfolio" id="portfolio" aria-labelledby="portfolio-heading">
   <div class="container">
-   <h2 class="section-title" id="portfolio-heading">Research &amp; Development</h2>
+   <h2 class="section-title" id="portfolio-heading">Research &amp; Development
+    <svg class="section-title-accent" viewBox="0 0 48 4" aria-hidden="true">
+     <path d="M0,2 L48,2" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </svg>
+   </h2>
    <p class="section-sub">Rigorous AI/ML engineering projects with documented architectures, datasets, and evaluation metrics. Select a project to read its breakdown.</p>
 
    <div class="projects" id="projects" role="tablist" aria-label="Research projects" aria-orientation="vertical">
@@ -609,7 +665,11 @@
  <!-- ==================== TECHNICAL DEEP DIVES ==================== -->
  <section class="section technical-briefs" id="technical-briefs" aria-labelledby="briefs-heading">
   <div class="container">
-   <h2 class="section-title" id="briefs-heading">Technical Deep Dives</h2>
+   <h2 class="section-title" id="briefs-heading">Technical Deep Dives
+    <svg class="section-title-accent" viewBox="0 0 48 4" aria-hidden="true">
+     <path d="M0,2 L48,2" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </svg>
+   </h2>
    <p class="section-sub">In-depth explorations of engineering challenges and solutions.</p>
 
    <div class="briefs" id="briefs" role="tablist" aria-label="Deep dive topics" aria-orientation="vertical">
@@ -696,7 +756,11 @@
  <!-- ==================== EDUCATION ==================== -->
  <section class="section education" id="education" aria-labelledby="education-heading">
   <div class="container">
-   <h2 class="section-title" id="education-heading">Academic Background</h2>
+   <h2 class="section-title" id="education-heading">Academic Background
+    <svg class="section-title-accent" viewBox="0 0 48 4" aria-hidden="true">
+     <path d="M0,2 L48,2" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </svg>
+   </h2>
 
    <div class="education-list">
     <article class="edu-row">
@@ -725,7 +789,11 @@
  <!-- ==================== ACHIEVEMENTS ==================== -->
  <section class="section achievements" id="achievements" aria-labelledby="achievements-heading">
   <div class="container">
-   <h2 class="section-title" id="achievements-heading">Achievements</h2>
+   <h2 class="section-title" id="achievements-heading">Achievements
+    <svg class="section-title-accent" viewBox="0 0 48 4" aria-hidden="true">
+     <path d="M0,2 L48,2" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </svg>
+   </h2>
 
    <div class="achievements-grid">
     <article class="achievement-card">
@@ -752,7 +820,11 @@
  <!-- ==================== CERTIFICATIONS ==================== -->
  <section class="section certifications" id="certifications" aria-labelledby="certifications-heading">
   <div class="container">
-   <h2 class="section-title" id="certifications-heading">Certifications</h2>
+   <h2 class="section-title" id="certifications-heading">Certifications
+    <svg class="section-title-accent" viewBox="0 0 48 4" aria-hidden="true">
+     <path d="M0,2 L48,2" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </svg>
+   </h2>
 
    <table class="certs-table">
     <caption class="visually-hidden">Certifications earned, with issuing organisation and year</caption>
@@ -778,7 +850,11 @@
  <!-- ==================== CONTACT ==================== -->
  <section class="section contact" id="contact" aria-labelledby="contact-heading">
   <div class="container">
-   <h2 class="section-title" id="contact-heading">Let's Connect</h2>
+   <h2 class="section-title" id="contact-heading">Let's Connect
+    <svg class="section-title-accent" viewBox="0 0 48 4" aria-hidden="true">
+     <path d="M0,2 L48,2" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </svg>
+   </h2>
    <p class="section-sub">Open to AI/ML internships, research collaborations, and full-time engineering roles. Let's build something meaningful.</p>
 
    <div class="contact-grid">

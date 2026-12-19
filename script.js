@@ -38,6 +38,7 @@
   if (loader) {
     const hide = () => {
       loader.classList.add('hidden');
+      document.body.classList.add('loaded');
       setTimeout(() => loader.remove(), 700);
     };
     window.addEventListener('load', () => setTimeout(hide, 450));
@@ -75,6 +76,7 @@
   const progressFill = $('#progress-fill');
   const navbar = $('#navbar');
   const navLinks = $$('.nav-link');
+  const navLinksEl = $('.nav-links');
   const navTargets = navLinks
     .map((link) => ({ link, section: document.querySelector(link.getAttribute('href')) }))
     .filter((entry) => entry.section);
@@ -82,9 +84,10 @@
   function onScroll() {
     const scrollTop = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 1000 : 0; // 1000 = viewBox width
 
     if (progressFill) {
-      progressFill.style.width = docHeight > 0 ? `${(scrollTop / docHeight) * 100}%` : '0%';
+      progressFill.setAttribute('width', progress);
     }
     navbar?.classList.toggle('scrolled', scrollTop > 24);
 
@@ -95,6 +98,16 @@
       if (section.offsetTop <= offset) active = link;
     });
     navLinks.forEach((link) => link.classList.toggle('active', link === active));
+
+    // Update sliding pill position
+    if (active && navLinksEl) {
+      const rect = active.getBoundingClientRect();
+      const containerRect = navLinksEl.getBoundingClientRect();
+      const left = rect.left - containerRect.left;
+      const width = rect.width;
+      navLinksEl.style.setProperty('--active-pill-width', `${width}px`);
+      navLinksEl.style.setProperty('--active-pill-left', `${left}px`);
+    }
   }
 
   let ticking = false;
@@ -319,6 +332,18 @@
   const timeline = $('.timeline');
   if (timeline) {
     const timelineItems = $$('.timeline-item', timeline);
+
+    // Add scrolled class for CSS-based spine drawing
+    const spineObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          timeline.classList.add('scrolled');
+          spineObserver.unobserve(timeline);
+        }
+      });
+    }, { threshold: 0.1 });
+    spineObserver.observe(timeline);
+
     if (hasScrollTrigger && !prefersReducedMotion) {
       const spine = { p: 0 };
       gsap.to(spine, {
